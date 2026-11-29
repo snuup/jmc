@@ -12,11 +12,11 @@ importers:
         specifier: 4.1.10
         version: 4.1.10(vitest@4.1.10)
       happy-dom:
-        specifier: ^16.8.1
-        version: 16.8.1
+        specifier: ^21.0.4
+        version: 21.0.4
       release-it:
         specifier: ^21.0.2
-        version: 21.0.2(magicast@0.5.4)
+        version: 21.0.2(@types/node@26.6.11)(magicast@0.5.4)
       rimraf:
         specifier: ^6.1.3
         version: 6.1.3
@@ -25,10 +25,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: 8.2.2
-        version: 8.2.2(jiti@2.7.0)
+        version: 8.2.2(@types/node@26.6.11)(jiti@2.7.0)
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@vitest/coverage-v8@4.1.10)(happy-dom@16.8.1)(vite@8.2.2(jiti@2.7.0))
+        version: 4.1.10(@types/node@26.6.11)(@vitest/coverage-v8@4.1.10)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.11)(jiti@2.7.0))
 
 packages:
 
@@ -373,9 +373,18 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+
   '@types/parse-path@7.1.0':
     resolution: {integrity: sha512-EULJ8LApcVEPbrfND0cRQqutIOdiIgJ1Mgrhpy755r14xMohPTEpkV/k28SJvuOs9bHRFW8x+KeDAEPiGQPB9Q==}
     deprecated: This is a stub types definition. parse-path provides its own type definitions, so you do not need this installed.
+
+  '@types/whatwg-mimetype@3.0.2':
+    resolution: {integrity: sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA==}
+
+  '@types/ws@8.18.2':
+    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
   '@vitest/coverage-v8@4.1.10':
     resolution: {integrity: sha512-IM49HmthevbgAO4anp1hwtoT9wYe59w0LR00gr+eagHE+ZJ5lK4sLPeO0ubgoJcwLk6dehU3R24N+FbEEKDc8g==}
@@ -451,6 +460,10 @@ packages:
   brace-expansion@5.0.9:
     resolution: {integrity: sha512-ScQ4IuvIEF1TMlP7Zt+vjJ//9zlPb2SDcxWxM3bk8s6t6GGdJ7KO1dCcTidOPJKePW30LE/2cT7wCyPho9/Wxg==}
     engines: {node: 20 || >=22}
+
+  buffer-image-size@0.6.4:
+    resolution: {integrity: sha512-nEh+kZOPY1w+gcCMobZ6ETUp9WfibndnosbpwB1iJk/8Gt5ZF2bhS6+B6bPYz424KtwsR6Rflc3tCz1/ghX2dQ==}
+    engines: {node: '>=4.0'}
 
   bundle-name@4.1.0:
     resolution: {integrity: sha512-tjwM5exMg6BGRI+kNmTntNsvdZS1X8BFYS6tnJ2hdH0kVxM6/eVZ2xy+FqStSWvYmtfFMDLIxurorHwDKfDz5Q==}
@@ -550,6 +563,10 @@ packages:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
 
+  entities@7.0.1:
+    resolution: {integrity: sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==}
+    engines: {node: '>=0.12'}
+
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
@@ -630,9 +647,9 @@ packages:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
 
-  happy-dom@16.8.1:
-    resolution: {integrity: sha512-n0QrmT9lD81rbpKsyhnlz3DgnMZlaOkJPpgi746doA+HvaMC79bdWkwjrNnGJRvDrWTI8iOcJiVTJ5CdT/AZRw==}
-    engines: {node: '>=18.0.0'}
+  happy-dom@21.0.4:
+    resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
+    engines: {node: '>=20.0.0'}
 
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
@@ -1086,6 +1103,9 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
   undici@7.29.0:
     resolution: {integrity: sha512-IDxfleLmmbSskfWSUATiN1nfn2rDuvnMOqb5CWR92iIfojA0Ud+ulOAAEQ57LPr9rWmsreUyf5lwyao+7GNNVw==}
     engines: {node: '>=20.18.1'}
@@ -1181,10 +1201,6 @@ packages:
       jsdom:
         optional: true
 
-  webidl-conversions@7.0.0:
-    resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
-    engines: {node: '>=12'}
-
   whatwg-mimetype@3.0.0:
     resolution: {integrity: sha512-nt+N2dzIutVRxARx1nghPKGv1xHikU7HKdfafKkLNLindmPU/ch3U31NOCGGA/dmPcmb1VlofO0vnKAcsm0o/Q==}
     engines: {node: '>=12'}
@@ -1200,6 +1216,18 @@ packages:
   windows-release@7.1.1:
     resolution: {integrity: sha512-0GBwC9WmR8Bm3WYiz3FC391054BsFHZ2gzBVdYj9uj5eIVYzbn/YPYCYW9SWdh9vwnLuzpn1UGwJKiMG4F236w==}
     engines: {node: '>=20'}
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
 
   wsl-utils@0.3.1:
     resolution: {integrity: sha512-g/eziiSUNBSsdDJtCLB8bdYEUMj4jR7AGeUo96p/3dTafgjHhpF4RiCFPiRILwjQoDXx5MqkBr4fwWtR3Ky4Wg==}
@@ -1228,94 +1256,122 @@ snapshots:
 
   '@inquirer/ansi@2.0.7': {}
 
-  '@inquirer/checkbox@5.2.2':
+  '@inquirer/checkbox@5.2.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 12.0.0
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
       '@inquirer/figures': 2.0.8
-      '@inquirer/type': 4.0.7
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/confirm@6.2.0':
+  '@inquirer/confirm@6.2.0(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/core@12.0.0':
+  '@inquirer/core@12.0.0(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.0.7
       '@inquirer/figures': 2.0.8
-      '@inquirer/type': 4.0.7
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
       cli-width: 4.1.0
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/editor@5.3.0':
+  '@inquirer/editor@5.3.0(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/external-editor': 3.0.4
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/external-editor': 3.0.4(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/expand@5.1.2':
+  '@inquirer/expand@5.1.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/external-editor@3.0.4':
+  '@inquirer/external-editor@3.0.4(@types/node@26.6.11)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
+    optionalDependencies:
+      '@types/node': 26.6.11
 
   '@inquirer/figures@2.0.8': {}
 
-  '@inquirer/input@5.1.3':
+  '@inquirer/input@5.1.3(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/number@4.2.0':
+  '@inquirer/number@4.2.0(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/password@5.1.2':
-    dependencies:
-      '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 12.0.0
-      '@inquirer/type': 4.0.7
-
-  '@inquirer/prompts@8.5.2':
-    dependencies:
-      '@inquirer/checkbox': 5.2.2
-      '@inquirer/confirm': 6.2.0
-      '@inquirer/editor': 5.3.0
-      '@inquirer/expand': 5.1.2
-      '@inquirer/input': 5.1.3
-      '@inquirer/number': 4.2.0
-      '@inquirer/password': 5.1.2
-      '@inquirer/rawlist': 5.3.2
-      '@inquirer/search': 4.3.0
-      '@inquirer/select': 5.2.2
-
-  '@inquirer/rawlist@5.3.2':
-    dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/type': 4.0.7
-
-  '@inquirer/search@4.3.0':
-    dependencies:
-      '@inquirer/core': 12.0.0
-      '@inquirer/figures': 2.0.8
-      '@inquirer/type': 4.0.7
-
-  '@inquirer/select@5.2.2':
+  '@inquirer/password@5.1.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 12.0.0
-      '@inquirer/figures': 2.0.8
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
 
-  '@inquirer/type@4.0.7': {}
+  '@inquirer/prompts@8.5.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/checkbox': 5.2.2(@types/node@26.6.11)
+      '@inquirer/confirm': 6.2.0(@types/node@26.6.11)
+      '@inquirer/editor': 5.3.0(@types/node@26.6.11)
+      '@inquirer/expand': 5.1.2(@types/node@26.6.11)
+      '@inquirer/input': 5.1.3(@types/node@26.6.11)
+      '@inquirer/number': 4.2.0(@types/node@26.6.11)
+      '@inquirer/password': 5.1.2(@types/node@26.6.11)
+      '@inquirer/rawlist': 5.3.2(@types/node@26.6.11)
+      '@inquirer/search': 4.3.0(@types/node@26.6.11)
+      '@inquirer/select': 5.2.2(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/rawlist@5.3.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/search@4.3.0(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/figures': 2.0.8
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/select@5.2.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/ansi': 2.0.7
+      '@inquirer/core': 12.0.0(@types/node@26.6.11)
+      '@inquirer/figures': 2.0.8
+      '@inquirer/type': 4.0.7(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/type@4.0.7(@types/node@26.6.11)':
+    optionalDependencies:
+      '@types/node': 26.6.11
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
@@ -1457,9 +1513,19 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
+  '@types/node@26.6.11':
+    dependencies:
+      undici-types: 8.9.0
+
   '@types/parse-path@7.1.0':
     dependencies:
       parse-path: 7.1.0
+
+  '@types/whatwg-mimetype@3.0.2': {}
+
+  '@types/ws@8.18.2':
+    dependencies:
+      '@types/node': 26.6.11
 
   '@vitest/coverage-v8@4.1.10(vitest@4.1.10)':
     dependencies:
@@ -1473,7 +1539,7 @@ snapshots:
       obug: 2.1.4
       std-env: 4.2.0
       tinyrainbow: 3.1.1
-      vitest: 4.1.10(@vitest/coverage-v8@4.1.10)(happy-dom@16.8.1)(vite@8.2.2(jiti@2.7.0))
+      vitest: 4.1.10(@types/node@26.6.11)(@vitest/coverage-v8@4.1.10)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.11)(jiti@2.7.0))
 
   '@vitest/expect@4.1.10':
     dependencies:
@@ -1484,13 +1550,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.1
 
-  '@vitest/mocker@4.1.10(vite@8.2.2(jiti@2.7.0))':
+  '@vitest/mocker@4.1.10(vite@8.2.2(@types/node@26.6.11)(jiti@2.7.0))':
     dependencies:
       '@vitest/spy': 4.1.10
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.2.2(jiti@2.7.0)
+      vite: 8.2.2(@types/node@26.6.11)(jiti@2.7.0)
 
   '@vitest/pretty-format@4.1.10':
     dependencies:
@@ -1545,6 +1611,10 @@ snapshots:
   brace-expansion@5.0.9:
     dependencies:
       balanced-match: 4.0.4
+
+  buffer-image-size@0.6.4:
+    dependencies:
+      '@types/node': 26.6.11
 
   bundle-name@4.1.0:
     dependencies:
@@ -1623,6 +1693,8 @@ snapshots:
 
   dotenv@17.4.2: {}
 
+  entities@7.0.1: {}
+
   es-module-lexer@2.3.2: {}
 
   escodegen@2.1.0:
@@ -1693,10 +1765,18 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 2.0.2
 
-  happy-dom@16.8.1:
+  happy-dom@21.0.4:
     dependencies:
-      webidl-conversions: 7.0.0
+      '@types/node': 26.6.11
+      '@types/whatwg-mimetype': 3.0.2
+      '@types/ws': 8.18.2
+      buffer-image-size: 0.6.4
+      entities: 7.0.1
       whatwg-mimetype: 3.0.0
+      ws: 8.23.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
 
   has-flag@4.0.0: {}
 
@@ -2007,9 +2087,9 @@ snapshots:
 
   readdirp@5.1.1: {}
 
-  release-it@21.0.2(magicast@0.5.4):
+  release-it@21.0.2(@types/node@26.6.11)(magicast@0.5.4):
     dependencies:
-      '@inquirer/prompts': 8.5.2
+      '@inquirer/prompts': 8.5.2(@types/node@26.6.11)
       '@octokit/rest': 22.0.1
       '@phun-ky/typeof': 2.0.3
       async-retry: 1.3.3
@@ -2136,13 +2216,15 @@ snapshots:
 
   typescript@6.0.3: {}
 
+  undici-types@8.9.0: {}
+
   undici@7.29.0: {}
 
   universal-user-agent@7.0.3: {}
 
   url-join@5.0.0: {}
 
-  vite@8.2.2(jiti@2.7.0):
+  vite@8.2.2(@types/node@26.6.11)(jiti@2.7.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.5
@@ -2150,13 +2232,14 @@ snapshots:
       rolldown: 1.2.5
       tinyglobby: 0.2.17
     optionalDependencies:
+      '@types/node': 26.6.11
       fsevents: 2.3.3
       jiti: 2.7.0
 
-  vitest@4.1.10(@vitest/coverage-v8@4.1.10)(happy-dom@16.8.1)(vite@8.2.2(jiti@2.7.0)):
+  vitest@4.1.10(@types/node@26.6.11)(@vitest/coverage-v8@4.1.10)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.11)(jiti@2.7.0)):
     dependencies:
       '@vitest/expect': 4.1.10
-      '@vitest/mocker': 4.1.10(vite@8.2.2(jiti@2.7.0))
+      '@vitest/mocker': 4.1.10(vite@8.2.2(@types/node@26.6.11)(jiti@2.7.0))
       '@vitest/pretty-format': 4.1.10
       '@vitest/runner': 4.1.10
       '@vitest/snapshot': 4.1.10
@@ -2173,15 +2256,14 @@ snapshots:
       tinyexec: 1.3.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.1
-      vite: 8.2.2(jiti@2.7.0)
+      vite: 8.2.2(@types/node@26.6.11)(jiti@2.7.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
+      '@types/node': 26.6.11
       '@vitest/coverage-v8': 4.1.10(vitest@4.1.10)
-      happy-dom: 16.8.1
+      happy-dom: 21.0.4
     transitivePeerDependencies:
       - msw
-
-  webidl-conversions@7.0.0: {}
 
   whatwg-mimetype@3.0.0: {}
 
@@ -2195,6 +2277,8 @@ snapshots:
   windows-release@7.1.1:
     dependencies:
       powershell-utils: 0.2.0
+
+  ws@8.23.1: {}
 
   wsl-utils@0.3.1:
     dependencies:

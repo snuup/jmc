@@ -1,3 +1,11 @@
+# Upgrading from 1.8 to 1.9
+
+Nothing is required in 1.9.
+
+## New in 1.9
+
+- **`WebComponent`**: base class for a web component whose content jmc renders, in the light DOM. Props declared in `static props` become properties of the element, setting one renders again. They can be set before the element is defined or connected. See the readme, section Web components. A project with its own copy of the draft (`web-component.ts`, from sim-components) imports it from `@snupo/jmc` instead and deletes the copy.
+
 # Upgrading from 1.7 to 1.8
 
 Nothing is required in 1.8.

@@ -142,6 +142,10 @@ Use a class component for a self-contained widget whose state no other part of t
 
 `mounted()` runs once after the first render, when the whole tree is in the DOM, and `update(uc)` runs before each re-render (return `true` to skip it). See the readme for all members.
 
+### Web components
+
+A web component (`WebComponent`, see the readme) is the boundary between a page and a jmc view. Its props are input, like the props of a class component: setting one re-renders, as a parent's re-render would. A prop is not the model. If the component has state, it lives in a model per component instance, changed by that instance's controller. Light DOM only, never Shadow DOM.
+
 ### Islands
 
 Content managed by another library, such as a map or an editor, lives in an element marked `const`. jmc renders it once and leaves it alone afterwards. Controllers still own the model. The island's `update` callback passes model changes on to the library. See the readme for details.

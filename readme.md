@@ -202,6 +202,29 @@ Methods are bound to the instance, so they can be used directly as event handler
 
 A component whose `view()` returns `null` keeps its state and can show itself again later.
 
+### Web components
+
+`WebComponent` is the base class for a web component whose content jmc renders, for pages that don't use jmc themselves. Like a class component, it has `props` and `view()`. The names in `static props` become properties of the element; setting one renders the content again.
+
+```tsx
+class TodoBadge extends WebComponent<{ count?: number }> {
+    static props = ['count']
+    declare count?: number
+    view() { return <span class='badge'>{this.props.count}</span> }
+}
+TodoBadge.define('todo-badge')
+```
+
+```js
+document.querySelector('todo-badge').count = 3
+```
+
+Properties can be set at any time: before the element is defined, before it is connected, and after it was moved. The content is rendered in the light DOM, in place of the element's children.
+
+`view()` renders exactly one node, never a fragment.
+
+Declare the properties' types with `declare`. A plain field would create an own property that hides the property `define` creates. Prop names must not be names of `HTMLElement` properties (`title`, `id`, `hidden`, …).
+
 ## Elements
 
 ### Props: attributes and properties
