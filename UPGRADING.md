@@ -1,3 +1,31 @@
+# Upgrading from 1.10 to 1.11
+
+## Required changes in 1.11
+
+### `updateview`: several targets are a list
+
+`updateview` takes its targets as one argument: a selector or node, or a list of them. The options stay in front, as in 1.10. The same holds for `updateviewmicro`, `updateviewaf` and `updateviewsync`.
+
+```ts
+updateview(depth?, updatecontext?, targets?)
+
+updateview('#todos', '#count')      // 1.10
+updateview(['#todos', '#count'])    // 1.11
+```
+
+The compiler flags each call with more than one target. Calls with no target or one target are unchanged.
+
+### An empty list updates nothing
+
+Until 1.10, a list of targets computed at runtime and spread into the call updated the whole body when it was empty, because no targets meant body:
+
+```ts
+updateview(...changed.map(id => '#row' + id))   // 1.10: changed is empty, so body is updated
+updateview(changed.map(id => '#row' + id))      // 1.11: changed is empty, so nothing is updated
+```
+
+`updateview()` without targets still updates body.
+
 # Upgrading from 1.9 to 1.10
 
 ## Required changes in 1.10

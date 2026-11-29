@@ -622,7 +622,7 @@ describe('jmc dom tests', () => {
         const cupdate = vi.spyOn(C.prototype, 'update')
 
         patch(document.body, <body><b><C /></b><i><C /></i></body>)
-        updateview(999, { u: 1 }, "b", "i")
+        updateview(999, { u: 1 }, ["b", "i"])
         expect(cupdate).toHaveBeenCalledTimes(2)
         expect(cupdate).toHaveBeenNthCalledWith(1, { u: 1 })
         expect(cupdate).toHaveBeenNthCalledWith(2, { u: 1 })
@@ -634,6 +634,28 @@ describe('jmc dom tests', () => {
         updateview("b", { u: 1 })
         // @ts-expect-error depth comes before the update context
         updateview({ u: 1 }, 1, "b")
+        // @ts-expect-error several targets are a list
+        updateview("b", "i")
+    })
+
+    it('targets: none updates body, a list updates its items, an empty list updates nothing', () => {
+
+        let n = 0
+        const App = () => <body><b>{++n}</b></body>
+        patch(document.body, <App />)
+        expect(n).toBe(1)
+
+        updateview([])
+        expect(n).toBe(1)
+        updateview(1, {}, [])
+        expect(n).toBe(1)
+
+        updateview()
+        expect(n).toBe(2)
+        updateview(['body'])
+        expect(n).toBe(3)
+        updateview(document.body)
+        expect(n).toBe(4)
     })
 
     it('sync does not mutate constant children', () => {

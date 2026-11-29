@@ -81,11 +81,11 @@ A controller method has two parts:
 class TodoController {
     add(text: string) {
         vm.m.todos.push({ text, done: false })   // 1. modify the model
-        updateview('#todos', '#count')            // 2. update the affected view
+        updateview(['#todos', '#count'])          // 2. update the affected view
     }
     toggle(t: Todo) {
         t.done = !t.done
-        updateview('#todos', '#count')
+        updateview(['#todos', '#count'])
     }
 }
 export const todoctrl = rebind(new TodoController())

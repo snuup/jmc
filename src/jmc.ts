@@ -8,6 +8,7 @@ import type {
     HClassComponent,
     HU,
     Selector,
+    Targets,
 } from './h.js'
 import { rebind } from './base.js'
 import { readcommands } from './commands.js'
@@ -194,15 +195,16 @@ export function patch(
 }
 
 /**
- * renders the targets again with the current model. options come first and apply to all targets:
- * a depth (1: the props of the targets only, 0: their children from scratch), then an update context for the `update` callbacks
+ * renders the targets again with the current model: a selector or node, or a list of them. without targets: body. an empty list: nothing.
+ * options come first and apply to all targets: a depth (1: the props of the targets only, 0: their children from scratch),
+ * then an update context for the `update` callbacks
  */
-export function updateview(...selectors: Selector[]): void
-export function updateview(uc: J, ...selectors: Selector[]): void
-export function updateview(depth: number, ...selectors: Selector[]): void
-export function updateview(depth: number, uc: J, ...selectors: Selector[]): void
-export function updateview(...cmds: Command[]): void {
-    const [depth, uc = {}, targets] = readcommands(cmds)
+export function updateview(targets?: Targets): void
+export function updateview(uc: J, targets?: Targets): void
+export function updateview(depth: number, targets?: Targets): void
+export function updateview(depth: number, uc: J, targets?: Targets): void
+export function updateview(...args: (Command | undefined)[]): void {
+    const [depth, uc = {}, targets] = readcommands(args)
 
     // isConnected: a selector's matches are collected upfront, patching one can replace a later one
     const up = (n: JNode<Node>) => { if (n.h && n.isConnected) patch(n, n.h, depth, uc) }

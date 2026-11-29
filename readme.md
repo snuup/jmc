@@ -116,13 +116,14 @@ Deciding which parts to update is a small, explicit step for the programmer. In 
 patch(document.body, <App />)
 ```
 
-`updateview(...commands)` brings rendered parts of the page up to date. jmc remembers how each element was rendered, so it renders it again with the current model:
+`updateview(targets?)` brings rendered parts of the page up to date. jmc remembers how each element was rendered, so it renders it again with the current model:
 
 ```tsx
-updateview()                  // the whole body
-updateview('#todos')          // all elements matching a selector
-updateview(element)           // one element
-updateview('#todos', '.badge') // several targets
+updateview()                     // the whole body
+updateview('#todos')             // all elements matching a selector
+updateview(element)              // one element
+updateview(['#todos', '.badge']) // several targets: a list
+updateview([])                   // an empty list: nothing
 ```
 
 jmc compares the new render with the existing DOM and changes only what differs. Existing elements are reused, so focus, selection and scroll positions stay intact.
@@ -133,10 +134,10 @@ Two options can come before the targets, in this order. They apply to all target
 - **an update context** (object), passed to all `update` callbacks (see below): `updateview({ resized: true })`, or with both options `updateview(1, { resized: true }, el)`.
 
 ```ts
-updateview(depth?, updatecontext?, ...targets)
+updateview(depth?, updatecontext?, targets?)
 ```
 
-Without a target, `updateview` updates `body`.
+Without targets, `updateview` updates `body`. An empty list updates nothing, so a list computed at runtime can be passed as it is: `updateview(changed.map(id => '#row' + id))`.
 
 ### Batching
 

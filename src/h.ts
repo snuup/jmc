@@ -4,8 +4,11 @@ export type J = Record<string, any> // a json record
 
 export type Selector = string | Node
 
-/** an argument of updateview: a target (selector or node), a depth (number) or an update context (object). the overloads of updateview fix their order */
-export type Command = Selector | J | number
+/** the targets of updateview: one selector or node, or a list of them. an empty list updates nothing */
+export type Targets = Selector | Selector[]
+
+/** an argument of updateview: a depth (number), an update context (object) or the targets. the overloads of updateview fix their order */
+export type Command = Targets | J | number
 
 /** a function component. it gets its children in props.children */
 export type FComponent = (props: J) => HU

@@ -9,7 +9,7 @@ let pendings: Pending[] = []
 let isScheduled = false
 
 /** resolves a call's commands into pendings, so depth and uc stay with their own call */
-let enqueue = (cmds: Command[]) => {
+let enqueue = (cmds: (Command | undefined)[]) => {
     const [depth, uc, targets] = readcommands(cmds)
     for (const t of targets) pendings.push([t, depth, uc])
 }
@@ -29,7 +29,7 @@ export const flush = (): void => {
 }
 
 /** queues the update and schedules a flush, so that all calls before it collapse into one batch */
-let batch = (schedule: (f: () => void) => void): typeof updateview => (...cmds: Command[]): void => {
+let batch = (schedule: (f: () => void) => void): typeof updateview => (...cmds: (Command | undefined)[]): void => {
     enqueue(cmds)
     if (!isScheduled) {
         isScheduled = true
@@ -44,7 +44,7 @@ export const updateviewmicro = batch(f => queueMicrotask(f))
 export const updateviewaf = batch(f => requestAnimationFrame(f)) // looked up on call, so importing works without a DOM
 
 /** updates immediately, together with all queued updates */
-export const updateviewsync: typeof updateview = (...cmds: Command[]): void => {
+export const updateviewsync: typeof updateview = (...cmds: (Command | undefined)[]): void => {
     enqueue(cmds)
     flush()
 }
