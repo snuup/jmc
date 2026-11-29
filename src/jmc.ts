@@ -7,8 +7,10 @@ import type {
     Children,
     HClassComponent,
     HU,
+    Selector,
 } from './h.js'
 import { rebind } from './base.js'
+import { readcommands } from './commands.js'
 import { jmcconfig, setprops } from './props.js'
 
 const enum NodeType {
@@ -191,17 +193,21 @@ export function patch(
     return p.childNodes[i] as HTMLElement
 }
 
+/**
+ * renders the targets again with the current model. options come first and apply to all targets:
+ * a depth (1: the props of the targets only, 0: their children from scratch), then an update context for the `update` callbacks
+ */
+export function updateview(...selectors: Selector[]): void
+export function updateview(uc: J, ...selectors: Selector[]): void
+export function updateview(depth: number, ...selectors: Selector[]): void
+export function updateview(depth: number, uc: J, ...selectors: Selector[]): void
 export function updateview(...cmds: Command[]): void {
-    if (!cmds.some(c => typeof c == 'string' || c instanceof Node)) cmds.push('body') // no target given: body
-    let uc: J = {}
-    let depth = 999
+    const [depth, uc = {}, targets] = readcommands(cmds)
 
     // isConnected: a selector's matches are collected upfront, patching one can replace a later one
-    let up = (n: JNode<Node>) => { if (n.h && n.isConnected) patch(n, n.h, depth, uc) }
+    const up = (n: JNode<Node>) => { if (n.h && n.isConnected) patch(n, n.h, depth, uc) }
 
-    for (const c of cmds)
-        if (typeof c == 'string') document.querySelectorAll(c).forEach(up)
-        else if (c instanceof Node) up(c)
-        else if (typeof c == 'number') depth = c
-        else uc = c
+    for (const t of targets)
+        if (typeof t == 'string') document.querySelectorAll(t).forEach(up)
+        else up(t)
 }

@@ -1,3 +1,36 @@
+# Upgrading from 1.9 to 1.10
+
+## Required changes in 1.10
+
+### `updateview`: options come first
+
+`updateview` takes its options before the targets: first a depth, then an update context, then the targets. The options apply to all targets of the call. The same holds for `updateviewmicro`, `updateviewaf` and `updateviewsync`.
+
+```ts
+updateview(depth?, updatecontext?, ...targets)
+
+updateview(1, el)                       // unchanged
+updateview({ resized: true })           // unchanged
+updateview(1, { resized: true }, el)    // unchanged
+```
+
+Calls with an option after a target are now type errors. They did not do what they seemed to: an option applied only to the targets after it, so these were ignored for the target before it:
+
+```ts
+updateview(el, 1)                       // 1.9: the depth was ignored. 1.10: write updateview(1, el)
+updateview('#x', { resized: true })     // 1.9: #x got no update context. 1.10: write updateview({ resized: true }, '#x')
+```
+
+One context per target in a single call is gone. Split such a call:
+
+```ts
+updateview({ u: 1 }, 'b', { u: 2 }, 'i')   // 1.9
+updateview({ u: 1 }, 'b')                  // 1.10
+updateview({ u: 2 }, 'i')
+```
+
+To find these calls, search for `updateview` calls with a number or an object literal that is not the first argument. The compiler flags them.
+
 # Upgrading from 1.8 to 1.9
 
 Nothing is required in 1.9.

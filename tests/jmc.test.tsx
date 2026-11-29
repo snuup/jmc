@@ -606,10 +606,34 @@ describe('jmc dom tests', () => {
         </body>
 
         patch(document.body, <App />)
-        updateview({ u: 1 }, "b", { u: 2 }, "i")
+        updateview({ u: 1 }, "b")
+        updateview({ u: 2 }, "i")
 
         expect(cupdate).toHaveBeenNthCalledWith(1, { u: 1 })
         expect(cupdate).toHaveBeenNthCalledWith(2, { u: 2 })
+    })
+
+    it('options come first and apply to all targets', () => {
+
+        class C extends Component {
+            view(): H { return <aside>C</aside> }
+            update(uc: any) { }
+        }
+        const cupdate = vi.spyOn(C.prototype, 'update')
+
+        patch(document.body, <body><b><C /></b><i><C /></i></body>)
+        updateview(999, { u: 1 }, "b", "i")
+        expect(cupdate).toHaveBeenCalledTimes(2)
+        expect(cupdate).toHaveBeenNthCalledWith(1, { u: 1 })
+        expect(cupdate).toHaveBeenNthCalledWith(2, { u: 1 })
+
+        // options after a target are type errors: they used to apply only to the targets after them
+        // @ts-expect-error
+        updateview("b", 1)
+        // @ts-expect-error
+        updateview("b", { u: 1 })
+        // @ts-expect-error depth comes before the update context
+        updateview({ u: 1 }, 1, "b")
     })
 
     it('sync does not mutate constant children', () => {

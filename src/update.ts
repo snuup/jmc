@@ -1,4 +1,5 @@
 import { updateview } from './jmc.js'
+import { readcommands } from './commands.js'
 import type { Command, J, Selector } from './h.js'
 
 // one queued update: a target with the depth and update context of the call that queued it
@@ -9,13 +10,8 @@ let isScheduled = false
 
 /** resolves a call's commands into pendings, so depth and uc stay with their own call */
 let enqueue = (cmds: Command[]) => {
-    if (!cmds.some(c => typeof c == 'string' || c instanceof Node)) cmds = [...cmds, 'body'] // like updateview()
-    let depth = 999
-    let uc: J | undefined
-    for (const c of cmds)
-        if (typeof c == 'number') depth = c
-        else if (typeof c == 'string' || c instanceof Node) pendings.push([c, depth, uc])
-        else uc = c
+    const [depth, uc, targets] = readcommands(cmds)
+    for (const t of targets) pendings.push([t, depth, uc])
 }
 
 /** synchronously runs all queued updates. selectors are resolved now, and each node is updated once per depth and uc */
@@ -33,7 +29,7 @@ export const flush = (): void => {
 }
 
 /** queues the update and schedules a flush, so that all calls before it collapse into one batch */
-let batch = (schedule: (f: () => void) => void) => (...cmds: Command[]): void => {
+let batch = (schedule: (f: () => void) => void): typeof updateview => (...cmds: Command[]): void => {
     enqueue(cmds)
     if (!isScheduled) {
         isScheduled = true
@@ -48,7 +44,7 @@ export const updateviewmicro = batch(f => queueMicrotask(f))
 export const updateviewaf = batch(f => requestAnimationFrame(f)) // looked up on call, so importing works without a DOM
 
 /** updates immediately, together with all queued updates */
-export const updateviewsync = (...cmds: Command[]): void => {
+export const updateviewsync: typeof updateview = (...cmds: Command[]): void => {
     enqueue(cmds)
     flush()
 }

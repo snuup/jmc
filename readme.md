@@ -127,10 +127,14 @@ updateview('#todos', '.badge') // several targets
 
 jmc compares the new render with the existing DOM and changes only what differs. Existing elements are reused, so focus, selection and scroll positions stay intact.
 
-Two more kinds of commands change how the targets after them are updated:
+Two options can come before the targets, in this order. They apply to all targets of the call:
 
-- **a number** limits the depth. `updateview(1, el)` updates only the props of `el`, not its children. `updateview(0, el)` discards the children of `el` and renders them from scratch.
-- **an object** is passed as update context to all `update` callbacks (see below): `updateview({ resized: true })`.
+- **a depth** (number). `updateview(1, el)` updates only the props of `el`, not its children. `updateview(0, el)` discards the children of `el` and renders them from scratch.
+- **an update context** (object), passed to all `update` callbacks (see below): `updateview({ resized: true })`, or with both options `updateview(1, { resized: true }, el)`.
+
+```ts
+updateview(depth?, updatecontext?, ...targets)
+```
 
 Without a target, `updateview` updates `body`.
 
